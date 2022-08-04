@@ -1,0 +1,63 @@
+Welcome to the Parallel-in-Programming-Exam wiki!
+[Mer,JeanIrish_PARALLEL-IN-PROGRAMMING_EXAM.pdf](https://github.com/jinayrish/Parallel-in-Programming-Exam/files/9261928/Mer.JeanIrish_PARALLEL-IN-PROGRAMMING_EXAM.pdf)
+
+Parallel and Distributed Computing Final Exam
+
+LEVEL 1: (4 points each) 
+
+1. Differentiate between SIMD and MIMD? Explain.
+> When compared to MIMD, SIMD, or Single Instruction Multiple Data, requires less memory, is less efficient in terms of 
+performance, and is less expensive. It is simpler than MIMD, but it is not as efficient in terms of performance. MIMD, or 
+Multiple Instruction Multiple Data, is the inverse of SIMD in that it requires more memory, is more expensive, and 
+contains multiple decoders. MIMD uses accurate synchronization, is an asynchronous programming technique, and is 
+more complex and efficient than SIMD.
+2. What are the performance metrics of parallel systems? Explain each.
+Speed Up > which provides a measure of an application's performance improvement when run on a parallel system
+Execution Time > Calculating a parallel algorithm's complexity yields information about its performance speedup. The 
+worst-case execution time of the quickest sequential approach for a given issue is divided by the worst-case execution 
+time of the parallel algorithm to determine speedup.
+Efficiency > Processor usage is calculated as the speedup to processor count ratio. Since efficiency can only go up to 1, 
+all processes are active.
+Total parallel overhead > Overheads in a parallel program are encapsulated in a single expression known as the 
+overhead function. The overhead function or total overhead of a parallel system is defined as the total time spent 
+collectively by all processing elements over and above the time required by the fastest known sequential algorithm to 
+solve the same problem on a single processing element.
+
+LEVEL 2
+
+1. How does parallel programming/computing work? What do you think will be the advantage of utilizing a parallel 
+approach?
+Parallel Computing - It is the simultaneous use of several processing elements to solve any problem. Problems were 
+broken down into instructions and solved concurrently because each resource was applied to the active job at the same 
+time.
+ Enhanced performance, given that the duties are split up among parallel threads, we can perform better. Better 
+GUI responsiveness since the GUI thread is always available to accept user input because tasks do non-blocking 
+I/O. Better responsiveness results, as a result, the occurrence of concurrency and parallelism of tasks, which 
+allows us to execute many pieces of programming logic simultaneously since tasks operate in parallel. more CPU 
+efficiency and better resource caching.
+2. In a right triangle, the square of the length of one side is equal to the sum of the squares of the lengths of the other 
+two sides. Write a program that prompts the user to enter the length of the three sides of a triangle and then outputs a 
+message indicating whether the triangle is a right triangle.
+Ans.
+sides=[]
+while len(sides)<3 :
+side = float(input('Enter the side length: '))
+if side > 0:
+sides.append(side)
+else:
+print('Not a valid length')
+print('\n3 sides of triangle:', *sides)
+longest=max(sides)
+sides.remove(longest)
+if longest**2 == (sides[0]**2+sides[1]**2):
+print('\nRight triangle')
+else:
+print('\nNot a right triangle')
+
+OUTPUT:
+
+![image](https://user-images.githubusercontent.com/104125652/182914422-37ff161b-b9bf-4585-b9ff-03d72e75df1d.png)
+
+
+
+
