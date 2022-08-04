@@ -35,6 +35,7 @@ GUI responsiveness since the GUI thread is always available to accept user input
 I/O. Better responsiveness results, as a result, the occurrence of concurrency and parallelism of tasks, which 
 allows us to execute many pieces of programming logic simultaneously since tasks operate in parallel. more CPU 
 efficiency and better resource caching.
+
 2. In a right triangle, the square of the length of one side is equal to the sum of the squares of the lengths of the other 
 two sides. Write a program that prompts the user to enter the length of the three sides of a triangle and then outputs a 
 message indicating whether the triangle is a right triangle.
@@ -57,6 +58,141 @@ print('\nNot a right triangle')
 OUTPUT:
 
 ![image](https://user-images.githubusercontent.com/104125652/182914422-37ff161b-b9bf-4585-b9ff-03d72e75df1d.png)
+
+3. Write a program that prompts the user to input a number between 0 and 35. If the number is less than or equal to 9, 
+the program should output the number; otherwise, it should output A for 10, B for 11, C for 12... and Z for 35.
+Code:
+a=['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t
+','u','v','w','x','w','z']
+b=[10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35]
+def getIndex(n):
+for i in range(len(b)):
+if n==b[i]:
+return
+i def getLetter(index):
+for i in range(len(a)):
+if index==i:
+return a[i]
+N=int(input("Enter an integer between 0 and 35: "))
+if N<=9:
+print(N)
+else:
+index=getIndex(N)
+print(getLetter(index).upper())
+
+OUTPUT:
+![image](https://user-images.githubusercontent.com/104125652/182914845-a387e0db-b5d9-4eb6-a84b-56164a180539.png)
+
+4. Write a program that will display all numbers divisible by 3, 4 and 5 from 1- 50.
+lower = int(input("Enter lower range limit:"))
+upper = int(input("Enter upper range limit:"))
+for i in range(lower, upper+1):
+if((i%3==0) & (i%5==0)):
+print(i)
+
+OUTPUT:
+![image](https://user-images.githubusercontent.com/104125652/182914960-6927adcd-a069-44b4-906d-6233e9328b60.png)
+
+
+LEVEL 3
+
+1. Differentiate between Multiprocessing and Multithreading.
+> Multiprocessing is defined as the dynamic allocation of a process or program to one or more than one system, where 
+the one system can involve more than one processor to execute those programs concurrently, while Multithreading is 
+the simultaneous execution of multiple threads in order to maximize CPU utilization.
+
+2. Explain the difference between Serial Computing and Parallel Computing.
+> In computer architecture, the primary distinction between serial and parallel processing is that serial processing 
+performs a single task at a time, whereas parallel processing performs multiple tasks at once.
+
+3. Create a function in Python that accepts two parameters. The first will be a list of numbers. The second parameter will
+be a string that can be one of the following values: asc, desc, and none. If the second parameter is "asc,"
+then the function should return a list with the numbers in ascending order. If it's "desc," then the list should be in 
+descending order, and if it's "none," it should return the original list unaltered.
+A=[10,9,8,7,6,5,4,3,2,1,0]
+B=[1,2,3,4,5,6,7,8,9,10]
+C=[]
+def order(someList):
+asc = True
+desc = True
+for idx in range(1, len(someList)):
+if someList[idx] - someList[idx - 1] >= 0:
+asc = asc & True
+desc = desc & False
+else:
+desc = desc & True
+asc = asc & False
+if asc and not desc:
+return "list is in ascending order"
+elif desc and not asc:
+return "list is in descending order"
+else:
+return "list is in no order"
+print(order(A))
+print(order(B))
+print(order(C))
+
+OUTPUT: 
+![image](https://user-images.githubusercontent.com/104125652/182915156-5b10bab6-a2db-4b1f-ad2c-c7731410b7f8.png)
+
+
+LEVEL 4: (10 points each)
+
+2. Given a linked list of size K, your task is to complete the function
+sum_of_lastN_nodes(), which should return the sum of last N nodes of the
+linked list. The function takes two arguments as input, the reference pointer
+of the head of the linked list and the integer N.
+Example:
+5->10->6->4->1->12 N
+= 3
+sum_of_lastN_nodes(6, N)
+Output: Sum of last three nodes in the linked list is 4 + 1 + 12 = 15.
+Answer:
+class Node:
+def __init__(self, data):
+self.data = data
+self.next = None
+head = None
+n = 0
+sum = 0
+def push(head_ref, new_data):
+global head
+new_node = Node(0)
+new_node.data = new_data
+new_node.next = head_ref
+head_ref = new_node
+head = head_ref
+def sumOfLastN_Nodes(head):
+global sum
+global n
+if (head == None):
+return
+sumOfLastN_Nodes(head.next)
+if (n > 0) :
+sum = sum + head.data
+n = n - 1
+def sumOfLastN_NodesUtil(head, n):
+global sum
+if (n <= 0):
+return 0
+sum = 0
+sumOfLastN_Nodes(head)
+return sum
+head = None
+push(head, 5)
+push(head, 10)
+push(head, 6)
+push(head, 4)
+push(head, 1)
+push(head, 12)
+n = 3
+print("Sum of last " , n ,
+" nodes = ", sumOfLastN_NodesUtil(head, n))
+
+OUTPUT:
+![image](https://user-images.githubusercontent.com/104125652/182915326-39f7e84d-ad0f-4985-bda3-1df641b66095.png)
+
+
 
 
 
